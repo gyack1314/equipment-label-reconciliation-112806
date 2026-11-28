@@ -1,0 +1,119 @@
+{
+  "baseline": [
+    {
+      "id": "A",
+      "field": "cabinetA",
+      "value": "R1",
+      "owner": "install"
+    },
+    {
+      "id": "B",
+      "field": "cabinetB",
+      "value": "R1",
+      "owner": "vendor"
+    },
+    {
+      "id": "C",
+      "field": "feedA",
+      "value": "high",
+      "owner": "inspection"
+    },
+    {
+      "id": "S1",
+      "field": "a.serial",
+      "value": "s7"
+    },
+    {
+      "id": "S2",
+      "field": "b.serial",
+      "value": "s7"
+    }
+  ],
+  "alternativePhoto": {
+    "id": "N",
+    "field": "feedA",
+    "value": "low",
+    "supersedes": "C",
+    "captured": 8
+  },
+  "fixedPhoto": {
+    "id": "D",
+    "field": "cabinetA",
+    "value": "R1",
+    "owner": "inspection",
+    "immutable": true
+  },
+  "events": [
+    [
+      "scan"
+    ],
+    [
+      "propose"
+    ],
+    [
+      "approve",
+      "vendor",
+      "B"
+    ],
+    [
+      "receive",
+      "N",
+      12
+    ],
+    [
+      "recheck"
+    ],
+    [
+      "apply"
+    ]
+  ],
+  "failedApproval": {
+    "approval": [
+      "approve",
+      "vendor",
+      "B",
+      "R2"
+    ],
+    "arrives": {
+      "id": "M",
+      "field": "cabinetB",
+      "value": "R1",
+      "immutable": true,
+      "captured": 9
+    }
+  },
+  "needsJoint": {
+    "appendRule": "require cabinetA=R2 and cabinetB=R1 when maintenance=active",
+    "start": {
+      "cabinetA": "R1",
+      "cabinetB": "R2",
+      "feedA": "low",
+      "maintenance": "active",
+      "a.serial": "s7",
+      "b.serial": "s7"
+    },
+    "events": [
+      [
+        "propose"
+      ],
+      [
+        "approve",
+        "install",
+        "cabinetA",
+        "R2"
+      ],
+      [
+        "apply"
+      ],
+      [
+        "approve",
+        "vendor",
+        "cabinetB",
+        "R1"
+      ],
+      [
+        "apply"
+      ]
+    ]
+  }
+}

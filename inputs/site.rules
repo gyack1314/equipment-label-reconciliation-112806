@@ -1,0 +1,9 @@
+variable cabinetA in {R1,R2}
+variable cabinetB in {R1,R2}
+distinct cabinetA,cabinetB when a.serial=b.serial
+require cabinetA=R1 when feedA=high
+owner cabinetA install edit (1,0,0)
+owner cabinetB vendor edit (0,2,0)
+owner feedA inspection verify (0,0,1)
+immutable a.serial
+immutable b.serial
